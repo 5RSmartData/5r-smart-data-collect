@@ -1,0 +1,12 @@
+{
+  "name": "5R Smart Data Collect",
+  "short_name": "5R Collect",
+  "description": "Offline-capable research data collection platform",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16866b",
+  "lang": "en"
+}
