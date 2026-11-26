@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5R Backend Test</title>
+</head>
+
+<body style="font-family:Arial; padding:25px;">
+
+  <h1>5R Smart Data Collect</h1>
+  <h2>Backend Communication Test</h2>
+
+  <button id="testButton" onclick="testBackend()">
+    Test Backend Connection
+  </button>
+
+  <pre id="result" style="white-space:pre-wrap;">
+Ready to test.
+  </pre>
+
+  <script>
+
+    const API_URL =
+      "https://script.google.com/macros/s/AKfycbzVs4pJZC2o2DxkM69d4ixuRwXoY_qCZeUtiUytFCEC5rS_Qc_T9VUCOWmV7tg-t0vKMQ/exec";
+
+    async function testBackend() {
+
+      const output = document.getElementById("result");
+      const button = document.getElementById("testButton");
+
+      button.disabled = true;
+      output.textContent = "Connecting to backend...";
+
+      const requestID = crypto.randomUUID();
+
+      try {
+
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=UTF-8"
+          },
+          redirect: "follow",
+          credentials: "omit",
+          body: JSON.stringify({
+            action: "ping",
+            request_id: requestID
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const result = await response.json();
+
+        if (
+          result.success !== true ||
+          result.request_id !== requestID
+        ) {
+          throw new Error("Invalid server confirmation.");
+        }
+
+        output.textContent =
+          "BACKEND CONNECTION SUCCESSFUL\n\n" +
+          JSON.stringify(result, null, 2);
+
+      } catch (error) {
+
+        output.textContent =
+          "BACKEND CONNECTION FAILED\n\n" +
+          error.message;
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+    }
+
+  </script>
+
+</body>
+</html>
