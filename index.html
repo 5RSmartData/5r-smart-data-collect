@@ -3,11 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16866b">
+
     <title>5R Smart Data Collect</title>
+
+    <link rel="manifest" href="./manifest.json">
 </head>
 <body>
+
     <h1>5R Smart Data Collect</h1>
     <h2>Version 0.9</h2>
-    <p>Website hosting test successful.</p>
+
+    <p id="connection">Checking connection...</p>
+    <p id="offline-status">Preparing offline access...</p>
+
+    <script>
+        function updateConnection() {
+            document.getElementById("connection").textContent =
+                navigator.onLine
+                ? "Connection: Online"
+                : "Connection: Offline";
+        }
+
+        window.addEventListener("online", updateConnection);
+        window.addEventListener("offline", updateConnection);
+
+        updateConnection();
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js")
+                .then(() => navigator.serviceWorker.ready)
+                .then(() => {
+                    document.getElementById("offline-status").textContent =
+                        "Offline access ready.";
+                })
+                .catch(error => {
+                    document.getElementById("offline-status").textContent =
+                        "Offline setup failed: " + error.message;
+                });
+        } else {
+            document.getElementById("offline-status").textContent =
+                "Service worker not supported.";
+        }
+    </script>
+
 </body>
 </html>
